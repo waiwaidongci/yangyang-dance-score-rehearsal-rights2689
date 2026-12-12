@@ -1,0 +1,503 @@
+[
+  {
+    "action": "stage-rows",
+    "data": {
+      "draft": "initial-source",
+      "base_generation": 0,
+      "rows": [
+        {
+          "id": "arch-r3",
+          "work": "鹭影",
+          "kind": "map",
+          "edition": 3,
+          "first": 17,
+          "last": 24,
+          "parent": 2,
+          "origin": 65,
+          "order": "reverse",
+          "troupes": [
+            "湖镜",
+            "羽林"
+          ],
+          "through": 290,
+          "excerpt": "第三版桥段按第二版八拍逆序排练。"
+        },
+        {
+          "id": "wing-r2",
+          "work": "鹭影",
+          "kind": "map",
+          "edition": 2,
+          "first": 65,
+          "last": 68,
+          "parent": 1,
+          "origin": 41,
+          "order": "forward",
+          "troupes": [
+            "湖镜"
+          ],
+          "through": 300,
+          "excerpt": "第二版起翼沿用初版四拍。"
+        },
+        {
+          "id": "wing-lic",
+          "work": "鹭影",
+          "kind": "license",
+          "edition": 1,
+          "first": 41,
+          "last": 44,
+          "inherit": true,
+          "granted": true,
+          "troupes": [
+            "湖镜"
+          ],
+          "through": 260,
+          "excerpt": "起翼四拍可随正式修订继承。"
+        },
+        {
+          "id": "land-lic",
+          "work": "鹭影",
+          "kind": "license",
+          "edition": 2,
+          "first": 69,
+          "last": 72,
+          "inherit": true,
+          "granted": true,
+          "troupes": [
+            "湖镜",
+            "羽林"
+          ],
+          "through": 280,
+          "excerpt": "落地四拍仅许两团内部复排。"
+        },
+        {
+          "id": "loop",
+          "work": "鹭影",
+          "kind": "map",
+          "edition": 2,
+          "first": 65,
+          "last": 68,
+          "parent": 2,
+          "origin": 1,
+          "order": "forward",
+          "troupes": [
+            "湖镜"
+          ],
+          "through": 300,
+          "excerpt": "旧转录映射。"
+        }
+      ]
+    },
+    "expect": {
+      "base_generation": 0
+    }
+  },
+  {
+    "action": "inspect-draft",
+    "data": {
+      "draft": "initial-source"
+    }
+  },
+  {
+    "action": "publish",
+    "data": {
+      "draft": "initial-source",
+      "expected_generation": 0
+    },
+    "expect": {
+      "generation": 1,
+      "item_count": 4
+    }
+  },
+  {
+    "action": "trace-dance-license",
+    "data": {
+      "query": {
+        "previous": {
+          "work": "鹭影",
+          "edition": 3
+        },
+        "first": 17,
+        "last": 24,
+        "troupe": "湖镜",
+        "day": 250
+      },
+      "save_receipt": true
+    },
+    "expect": {
+      "generation": 1,
+      "gate_epoch": 0,
+      "decision": {
+        "status": "rehearsal-covered",
+        "blocks": [
+          {
+            "first": 17,
+            "last": 20,
+            "mapped_first": 72,
+            "mapped_last": 69,
+            "edition": 2,
+            "path": [
+              "arch-r3",
+              "land-lic"
+            ],
+            "license": "land-lic",
+            "step": -1
+          },
+          {
+            "first": 21,
+            "last": 24,
+            "mapped_first": 44,
+            "mapped_last": 41,
+            "edition": 1,
+            "path": [
+              "arch-r3",
+              "wing-r2",
+              "wing-lic"
+            ],
+            "license": "wing-lic",
+            "step": -1
+          }
+        ],
+        "used": [
+          "arch-r3",
+          "land-lic",
+          "wing-r2",
+          "wing-lic"
+        ],
+        "citations": [
+          {
+            "id": "arch-r3",
+            "quote": "第三版桥段按第二版八拍逆序排练。",
+            "through": 290
+          },
+          {
+            "id": "land-lic",
+            "quote": "落地四拍仅许两团内部复排。",
+            "through": 280
+          },
+          {
+            "id": "wing-r2",
+            "quote": "第二版起翼沿用初版四拍。",
+            "through": 300
+          },
+          {
+            "id": "wing-lic",
+            "quote": "起翼四拍可随正式修订继承。",
+            "through": 260
+          }
+        ],
+        "answer": "整段共 8 拍可用于内部排练，许可覆盖至第 260 日。",
+        "renew_first": [
+          "wing-lic"
+        ],
+        "counts_by_edition": {
+          "2": 4,
+          "1": 4
+        },
+        "through": 260,
+        "previous": {
+          "work": "鹭影",
+          "edition": 3,
+          "first": 17,
+          "last": 24
+        }
+      }
+    }
+  },
+  {
+    "action": "exclude",
+    "data": {
+      "id": "wing-lic",
+      "expected_epoch": 0,
+      "reason": "源记录核对期间暂停使用"
+    },
+    "expect": {
+      "epoch": 1,
+      "excluded": true
+    }
+  },
+  {
+    "action": "trace-dance-license",
+    "data": {
+      "query": {
+        "previous": {
+          "work": "鹭影",
+          "edition": 3
+        },
+        "first": 17,
+        "last": 24,
+        "troupe": "湖镜",
+        "day": 250
+      }
+    },
+    "expect": {
+      "generation": 1,
+      "gate_epoch": 1,
+      "decision": {
+        "status": "withhold",
+        "answer": "无法确认整段排练授权，请联系舞谱编审。",
+        "citations": [],
+        "blocks": [],
+        "used": []
+      }
+    }
+  },
+  {
+    "action": "trace-dance-license",
+    "data": {
+      "query": {
+        "previous": {
+          "work": "鹭影",
+          "edition": 3
+        },
+        "first": 17,
+        "last": 24,
+        "troupe": "湖镜",
+        "day": 250
+      },
+      "expected_epoch": 0
+    },
+    "error": 409
+  },
+  {
+    "action": "stage-rows",
+    "data": {
+      "draft": "withdraw-item",
+      "base_generation": 1,
+      "rows": [
+        {
+          "id": "wing-lic",
+          "op": "withdraw"
+        }
+      ]
+    },
+    "expect": {
+      "base_generation": 1
+    }
+  },
+  {
+    "action": "publish",
+    "data": {
+      "draft": "withdraw-item",
+      "expected_generation": 1
+    },
+    "expect": {
+      "generation": 2,
+      "item_count": 3
+    }
+  },
+  {
+    "action": "rollback",
+    "data": {
+      "expected_generation": 2,
+      "target_generation": 1
+    },
+    "expect": {
+      "generation": 3,
+      "source_generation": 1
+    }
+  },
+  {
+    "action": "trace-dance-license",
+    "data": {
+      "query": {
+        "previous": {
+          "work": "鹭影",
+          "edition": 3
+        },
+        "first": 17,
+        "last": 24,
+        "troupe": "湖镜",
+        "day": 250
+      }
+    },
+    "expect": {
+      "generation": 3,
+      "gate_epoch": 1,
+      "decision": {
+        "status": "withhold",
+        "answer": "无法确认整段排练授权，请联系舞谱编审。",
+        "citations": [],
+        "blocks": [],
+        "used": []
+      }
+    }
+  },
+  {
+    "action": "restore",
+    "data": {
+      "id": "wing-lic",
+      "expected_epoch": 1,
+      "reason": "数据所有方复核确认可用"
+    },
+    "expect": {
+      "epoch": 2,
+      "excluded": false
+    }
+  },
+  {
+    "action": "trace-dance-license",
+    "data": {
+      "query": {
+        "previous": {
+          "work": "鹭影",
+          "edition": 3
+        },
+        "first": 17,
+        "last": 24,
+        "troupe": "湖镜",
+        "day": 250
+      }
+    },
+    "expect": {
+      "generation": 3,
+      "gate_epoch": 2,
+      "decision": {
+        "status": "rehearsal-covered",
+        "blocks": [
+          {
+            "first": 17,
+            "last": 20,
+            "mapped_first": 72,
+            "mapped_last": 69,
+            "edition": 2,
+            "path": [
+              "arch-r3",
+              "land-lic"
+            ],
+            "license": "land-lic",
+            "step": -1
+          },
+          {
+            "first": 21,
+            "last": 24,
+            "mapped_first": 44,
+            "mapped_last": 41,
+            "edition": 1,
+            "path": [
+              "arch-r3",
+              "wing-r2",
+              "wing-lic"
+            ],
+            "license": "wing-lic",
+            "step": -1
+          }
+        ],
+        "used": [
+          "arch-r3",
+          "land-lic",
+          "wing-r2",
+          "wing-lic"
+        ],
+        "citations": [
+          {
+            "id": "arch-r3",
+            "quote": "第三版桥段按第二版八拍逆序排练。",
+            "through": 290
+          },
+          {
+            "id": "land-lic",
+            "quote": "落地四拍仅许两团内部复排。",
+            "through": 280
+          },
+          {
+            "id": "wing-r2",
+            "quote": "第二版起翼沿用初版四拍。",
+            "through": 300
+          },
+          {
+            "id": "wing-lic",
+            "quote": "起翼四拍可随正式修订继承。",
+            "through": 260
+          }
+        ],
+        "answer": "整段共 8 拍可用于内部排练，许可覆盖至第 260 日。",
+        "renew_first": [
+          "wing-lic"
+        ],
+        "counts_by_edition": {
+          "2": 4,
+          "1": 4
+        },
+        "through": 260,
+        "previous": {
+          "work": "鹭影",
+          "edition": 3,
+          "first": 17,
+          "last": 24
+        }
+      }
+    }
+  },
+  {
+    "action": "coverage",
+    "data": {
+      "generation": 3,
+      "window": 20
+    },
+    "expect": {
+      "current_generation": 3,
+      "current_gate_epoch": 2
+    }
+  },
+  {
+    "action": "stage-rows",
+    "data": {
+      "draft": "pending-amendment",
+      "base_generation": 3,
+      "rows": [
+        {
+          "id": "wing-lic",
+          "op": "withdraw"
+        }
+      ]
+    },
+    "expect": {
+      "base_generation": 3
+    }
+  },
+  {
+    "action": "trial-release",
+    "data": {
+      "draft": "pending-amendment",
+      "expected_generation": 3,
+      "review": "impact-review",
+      "expected_epoch": 2,
+      "queries": [
+        {
+          "previous": {
+            "work": "鹭影",
+            "edition": 3
+          },
+          "first": 17,
+          "last": 24,
+          "troupe": "湖镜",
+          "day": 250
+        }
+      ]
+    },
+    "expect": {
+      "impacts": 1,
+      "permitted": false,
+      "losses": 1
+    }
+  },
+  {
+    "action": "publish",
+    "data": {
+      "draft": "pending-amendment",
+      "expected_generation": 3,
+      "review": "impact-review"
+    },
+    "error": 409
+  },
+  {
+    "action": "review-impact",
+    "data": {
+      "review": "impact-review"
+    },
+    "expect": {
+      "committed": null,
+      "permitted": false
+    }
+  }
+]

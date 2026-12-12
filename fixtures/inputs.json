@@ -1,0 +1,14 @@
+{
+ "rows":[
+  {"id":"arch-r3","work":"鹭影","kind":"map","edition":3,"first":17,"last":24,"parent":2,"origin":65,"order":"reverse","troupes":["湖镜","羽林"],"through":290,"excerpt":"第三版桥段按第二版八拍逆序排练。"},
+  {"id":"wing-r2","work":"鹭影","kind":"map","edition":2,"first":65,"last":68,"parent":1,"origin":41,"order":"forward","troupes":["湖镜"],"through":300,"excerpt":"第二版起翼沿用初版四拍。"},
+  {"id":"wing-lic","work":"鹭影","kind":"license","edition":1,"first":41,"last":44,"inherit":true,"granted":true,"troupes":["湖镜"],"through":260,"excerpt":"起翼四拍可随正式修订继承。"},
+  {"id":"land-lic","work":"鹭影","kind":"license","edition":2,"first":69,"last":72,"inherit":true,"granted":true,"troupes":["湖镜","羽林"],"through":280,"excerpt":"落地四拍仅许两团内部复排。"},
+  {"id":"loop","work":"鹭影","kind":"map","edition":2,"first":65,"last":68,"parent":2,"origin":1,"order":"forward","troupes":["湖镜"],"through":300,"excerpt":"旧转录映射。"}
+ ],
+ "query":{"previous":{"work":"鹭影","edition":3},"first":17,"last":24,"troupe":"湖镜","day":250},
+ "blocked":"wing-lic",
+ "normal":{"status":"rehearsal-covered","through":260,"used":["arch-r3","land-lic","wing-r2","wing-lic"]},
+ "degraded":{"status":"withhold","blocks":[],"used":[]},
+ "recovered":{"status":"rehearsal-covered","through":260}
+}
